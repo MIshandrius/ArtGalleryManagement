@@ -2,9 +2,11 @@ package com.Misha.ArtGallery.Service;
 
 import com.Misha.ArtGallery.DBConnection.ArtistInterface;
 import com.Misha.ArtGallery.Entity.Artist;
+import com.Misha.ArtGallery.Exceptions.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -25,23 +27,26 @@ public class ArtistService {
     // Get Artist by ID
     public Artist getArtistById(long Id){
         Optional<Artist> optionalValue = this.artistRepository.findById(Id);
-        if (optionalValue.isEmpty()) {
-            return null;
-        }
-        return optionalValue.get();
+        return optionalValue.orElseThrow(() -> new NotFoundException("Artist with ID :" + Id + " is not found"));
     }
 
     // Update Artist
-    public Artist updateArtist(Artist artist){
-        Artist artistExists = this.getArtistById(artist.getId());
-        if(artistExists == null){
-            return null;
-        }
+    public Artist updateArtist(long Id, Artist artist){
+        Artist artistExists = this.getArtistById(Id);
+
         artistExists.setName(artist.getName());
         artistExists.setBirth_Year((artist.getBirth_Year()));
         artistExists.setNationality(artist.getNationality());
         return this.artistRepository.save(artistExists);
 
+    }
+
+    // Get All Artist
+    public List<Artist> getAllArtist(){
+        return artistRepository
+                .findAll()
+                .stream()
+                .toList();
     }
 
     // Delete Artist by ID

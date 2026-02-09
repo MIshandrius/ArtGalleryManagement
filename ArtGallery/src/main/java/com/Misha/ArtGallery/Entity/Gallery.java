@@ -2,6 +2,8 @@ package com.Misha.ArtGallery.Entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -22,59 +24,11 @@ public class Gallery {
     @Column(name = "Contact")
     private int contact;
 
+    @OneToOne(mappedBy = "gallery")
+    private List<Artwork> artworks = new ArrayList<>();
 
 
-//    private Gallery[] galleries = new Gallery[5];
-//    private int count = 0;
-//
-//
-//
-//    public Gallery(int Id, String name, String location, int contact){
-//        this.Id = Id;
-//        this.name = name;
-//        this.location = location;
-//        this.contact = contact;
-//    }
-//
-//    public Gallery() {
-//
-//    }
-//
-//
-//    public void addGallery(Gallery a){
-//        if(count < galleries.length){
-//            galleries[count] = a;
-//            count++;
-//        }
-//    }
-//
-//    public void filterByContact(int con) {
-//        for (int i = 0; i < count; i++) {
-//            if (galleries[i].getContact() >= con) {
-//                System.out.println(galleries[i].contact);
-//            }
-//        }
-//    }
-//
-//    public void sortByContact() {
-//        for (int i = 0; i < count - 1; i++) {
-//            for (int j = 0; j < count - 1; j++) {
-//                if (galleries[i].contact > galleries[j + 1].contact) {
-//                    Gallery temp = galleries[j];
-//                    galleries[j] = galleries[j + 1];
-//                    galleries[j + 1] = temp;
-//                }
-//            }
-//        }
-//    }
-//
-//    public void searchByName(String k) {
-//        for (int i = 0; i < count; i++) {
-//            if (galleries[i].getName().toLowerCase().contains(k.toLowerCase())) {
-//                System.out.println(galleries[i].name);
-//            }
-//        }
-//    }
+
 
 
     // getter and setters
@@ -84,6 +38,7 @@ public class Gallery {
     public void setId(int Id){
         this.Id = Id;
     }
+
     public String getName() {
         return name;
     }
