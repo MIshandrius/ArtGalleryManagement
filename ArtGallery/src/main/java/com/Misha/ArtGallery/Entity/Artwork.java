@@ -14,13 +14,13 @@ public class Artwork {
     @Column(name = "artwork_id", nullable = false)
     private long Id;
 
-    @Column(name = "Title", nullable = false)
+    @Column(name = "Title")
     private String title;
 
     @Column(name = "Date_created")
-    private int date_created;
+    private Integer date_created;
 
-    @Column(name = "Description", nullable = false)
+    @Column(name = "Description")
     private String description;
 
     @Column(name = "Artist")
@@ -53,10 +53,10 @@ public class Artwork {
         this.title = title;
     }
 
-    public int getDate_Created() {
+    public Integer getDate_Created() {
         return date_created;
     }
-    public void setDate_Created(int date_created) {
+    public void setDate_Created(Integer date_created) {
         this.date_created = date_created;
     }
 
@@ -82,16 +82,5 @@ public class Artwork {
     }
 
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Artwork)) return false;
-        Artwork p = (Artwork) o;
-        return date_created == p.date_created && Objects.equals(title, p.title);
-    }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(title, date_created);
-    }
 }

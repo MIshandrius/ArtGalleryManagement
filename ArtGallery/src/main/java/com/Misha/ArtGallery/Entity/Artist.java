@@ -13,11 +13,11 @@ public class Artist {
     @Column(name = "artist_id", nullable = false)
     private long Id;
 
-    @Column(name = "Full_name", nullable = false)
+    @Column(name = "Full_name")
     private String name;
 
     @Column(name = "Birth_year")
-    private int birth_year;
+    private Integer birth_year;
 
     @Column(name = "Nationality")
     private String nationality;
@@ -46,11 +46,11 @@ public class Artist {
 
 
 
-    public int getBirth_Year() {
+    public Integer getBirth_Year() {
         return birth_year;
     }
 
-    public void setBirth_Year(int birth_year) {
+    public void setBirth_Year(Integer birth_year) {
         this.birth_year = birth_year;
     }
 

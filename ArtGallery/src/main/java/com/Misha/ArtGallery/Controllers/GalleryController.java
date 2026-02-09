@@ -48,7 +48,7 @@ public class GalleryController {
 
     }
 
-    @PutMapping("/update/{gallery_id}")
+    @PatchMapping("/update/{gallery_id}")
     public ResponseEntity<?> updateGallery(@PathVariable long gallery_id, @RequestBody @Validated Gallery gallery){
         try{
             if(gallery_id != gallery.getId()){
@@ -63,7 +63,7 @@ public class GalleryController {
         }
     }
 
-    @GetMapping("get/all")
+    @GetMapping("/get/all")
     public ResponseEntity<?> getAllArtwork(){
         try{
             return ResponseEntity.ok(this.galleryService.getAllGallery());
@@ -73,7 +73,7 @@ public class GalleryController {
 
     }
 
-    @DeleteMapping("delete")
+    @DeleteMapping("/delete")
     public ResponseEntity<?> deleteGalleryById(@PathVariable int Id){
         try{
             this.galleryService.deleteGalleryById(Id);

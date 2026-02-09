@@ -50,12 +50,9 @@ public class ArtistController {
         }
     }
 
-    @PutMapping("/update/{artist_id}")
+    @PatchMapping("/update/{artist_id}")
     public ResponseEntity<?> updateArtist(@PathVariable long artist_id, @RequestBody @Validated Artist artist){
         try{
-            if(artist_id != artist.getId()){
-                return ResponseEntity.badRequest().body(Map.of("message", "The Id in the path and body are different"));
-            }
             Artist updatedArtist = this.artistService.updateArtist(artist_id, artist);
             return ResponseEntity.ok(updatedArtist);
         } catch(NotFoundException e){
@@ -65,7 +62,7 @@ public class ArtistController {
         }
     }
 
-    @GetMapping("get/all")
+    @GetMapping("/get/all")
     public ResponseEntity<?> getAllArist(){
         try{
             return ResponseEntity.ok(this.artistService.getAllArtist());

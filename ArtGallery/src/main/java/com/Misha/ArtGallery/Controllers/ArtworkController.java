@@ -5,6 +5,7 @@ import com.Misha.ArtGallery.Exceptions.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,7 +29,7 @@ public class ArtworkController {
     }
 
     @GetMapping("/{artwork_id}")
-    public ResponseEntity<?> getArtworkbyId(@RequestParam long artwork_id){
+    public ResponseEntity<?> getArtworkbyId(@PathVariable long artwork_id){
         try{
             Artwork artwork = this.artworkService.getArtworkById(artwork_id);
             return new ResponseEntity<>(artwork, HttpStatus.OK);
@@ -40,7 +41,7 @@ public class ArtworkController {
 
     }
 
-    @PostMapping("/add/artwork")
+    @PostMapping("/add")
     public ResponseEntity<?> addArtwork(@RequestBody Artwork artwork){
         try{
             return ResponseEntity.ok(this.artworkService.addArtwork(artwork));
@@ -49,12 +50,9 @@ public class ArtworkController {
         }
     }
 
-    @PutMapping("/update/artwork/{artwork_id}")
-    public ResponseEntity<?> updateArtwork(@PathVariable long artwork_id, @RequestBody Artwork artwork){
+    @PatchMapping("/update/{artwork_id}")
+    public ResponseEntity<?> updateArtwork(@PathVariable long artwork_id, @RequestBody @Validated Artwork artwork){
         try{
-            if(artwork_id != artwork.getId()){
-                return ResponseEntity.badRequest().body(Map.of("message", "The Id in the path and body are different"));
-            }
             Artwork updatedArtwork = this.artworkService.updateArtwork(artwork_id, artwork);
             return ResponseEntity.ok(updatedArtwork);
         } catch (NotFoundException e){
@@ -64,7 +62,7 @@ public class ArtworkController {
         }
     }
 
-    @GetMapping("get/all")
+    @GetMapping("/get/all")
     public ResponseEntity<?> getAllArtwork(){
         try{
             return ResponseEntity.ok(this.artworkService.getAllArtwork());
@@ -73,7 +71,7 @@ public class ArtworkController {
         }
     }
 
-    @DeleteMapping("/delete/artwork/{artwork_id}")
+    @DeleteMapping("/delete/{artwork_id}")
     public ResponseEntity<?> deleteArtworkById(@PathVariable long artwork_id){
         try{
             this.artworkService.deleteArtworkById(artwork_id);

@@ -13,16 +13,16 @@ public class Gallery {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "gallery_id", nullable = false)
-    private int Id;
+    private long Id;
 
-    @Column(name = "Name", nullable = false)
+    @Column(name = "Name")
     private String name;
 
-    @Column(name = "Location", nullable = false)
+    @Column(name = "Location")
     private String location;
 
     @Column(name = "Contact")
-    private int contact;
+    private Integer contact;
 
     @OneToOne(mappedBy = "gallery")
     private List<Artwork> artworks = new ArrayList<>();
@@ -32,10 +32,10 @@ public class Gallery {
 
 
     // getter and setters
-    public int getId(){
+    public long getId(){
         return Id;
     }
-    public void setId(int Id){
+    public void setId(long Id){
         this.Id = Id;
     }
 
@@ -47,11 +47,11 @@ public class Gallery {
         this.name = name;
     }
 
-    public int getContact() {
+    public Integer getContact() {
         return contact;
     }
 
-    public void setContact(int contact) {
+    public void setContact(Integer contact) {
         this.contact = contact;
     }
 
